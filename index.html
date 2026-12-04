@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="Steer2Flow: training-free steering of video diffusion models for functional object interaction">
+  <meta name="keywords" content="Steer2Flow, FunFlow, video diffusion, 3D object flow, functional interaction, robotics">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Steer2Flow: Training-free steering of video diffusion models for functional object interaction</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link href="./static/css/bulma.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+  <link href="./static/css/index.css" rel="stylesheet">
+  <link href="./static/css/steer2flow.css" rel="stylesheet">
+</head>
+<body>
+
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-2 publication-title"><span class="s2f-steer">Steer</span>2Flow</h1>
+            <h2 class="title is-4 publication-subtitle">Training-free steering of video diffusion models<br>for functional object interaction</h2>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block"><a href="https://scholar.google.com/citations?user=UEhVxSUAAAAJ">Jaime Corsetti</a><sup>1,2</sup>,</span>
+              <span class="author-block"><a href="https://scholar.google.com/citations?user=EOU10lkAAAAJ">Francesco Giuliari</a><sup>1</sup>,</span>
+              <span class="author-block"><a href="https://scholar.google.com/citations?user=dT1N2IUAAAAJ">Davide Boscaini</a><sup>1</sup>,</span>
+              <span class="author-block"><a href="https://scholar.google.com/citations?user=BQ7li6AAAAAJ">Fabio Poiesi</a><sup>1</sup></span>
+            </div>
+
+            <div class="is-size-5 publication-authors affiliations">
+              <span class="author-block"><sup>1</sup>Fondazione Bruno Kessler</span>
+              <span class="author-block"><sup>2</sup>University of Trento</span>
+            </div>
+
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <span class="link-block">
+                  <a href="https://arxiv.org/abs/2611.41195" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="ai ai-arxiv"></i></span><span>arXiv</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="#video" class="button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fab fa-youtube"></i></span><span>Video</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="./dashboard.html" class="button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-th-large"></i></span><span>Results explorer</span>
+                  </a>
+                </span>
+                <!-- TODO: set the code and dataset links once released. -->
+                <span class="link-block">
+                  <a class="button is-normal is-rounded is-dark" disabled title="Coming soon">
+                    <span class="icon"><i class="fab fa-github"></i></span><span>Code (soon)</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a class="button is-normal is-rounded is-dark" disabled title="Coming soon">
+                    <span class="icon"><i class="fas fa-database"></i></span><span>FunFlow (soon)</span>
+                  </a>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hero teaser">
+    <div class="container is-max-widescreen">
+      <div class="hero-body">
+        <img src="./static/images/teaser.jpg" alt="Steer2Flow teaser: Dream2Flow opens the wrong drawer, Steer2Flow opens the referred one" />
+        <h2 class="subtitle has-text-centered" style="margin-top: 30px;">
+          When a <b>spatial reference</b> identifies the target among similar objects, a video diffusion model often moves the wrong one,
+          and the 3D object flow extracted by Dream2Flow is wrong.
+          <b>Steer2Flow</b> steers the same model <b>without training</b>, so only the referred drawer opens and its flow can be turned into robot actions.
+        </h2>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>
+              Video diffusion models (VDMs) can turn an image and a task description into a video whose 3D object flow can be converted into robot actions for functional interaction.
+              Yet when a spatial reference identifies the target among distractors, <i>e.g.</i> <code>open the middle drawer of the cabinet</code>, they often move the wrong object or several at once.
+              We observe that a small set of attention heads, which we call <b>motion heads</b>, reveals early in the denoising process whether and in which direction the target will move.
+              We build on this in Steer2Flow, a training-free method that steers a VDM by first segmenting candidate instances and selecting the target with Set-of-Mark prompting.
+              It then probes the motion heads after 15% of denoising and restarts from new noise if the target shows no coherent motion.
+              Lastly, a latent lock freezes the scene to the starting image and lets only the target move along the probed direction.
+              On FunFlow, a benchmark we built with 178 spatial interactions in 63 indoor SceneFun3D scenes and ground-truth 3D object flows, Steer2Flow raises the whole-image object flow F1 score of HunyuanVideo over Dream2Flow from 13.4 to 27.3, above the 21.7 of the proprietary Omni-Flash, and comes within 2.6 points of it within the target mask.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-full-width">
+          <h2 class="title is-3">Method</h2>
+          <img src="./static/images/diagram.jpg" alt="Steer2Flow framework" />
+          <div class="content has-text-justified method-text">
+            <p>
+              Steer2Flow lets a DiT-based video diffusion model follow prompts with fine-grained spatial references, without finetuning.
+              Its key idea is to read the target motion from a few <b>motion heads</b> after 15% of denoising, then use it to reject unpromising seeds and to confine generation to a latent lock that grows along the probed direction.
+            </p>
+            <ul>
+              <li><b>Offline: motion head calibration.</b> Once per model, we identify the attention heads whose cross-frame attention encodes coherent temporal correspondences, using 75 annotated scenes. No weight is updated.</li>
+              <li><b>1. Mask extraction.</b> We segment every instance of the target category and select the referred one with Set-of-Mark prompting.</li>
+              <li><b>2. Motion probing &amp; motion-aware seed selection.</b> After 15% of denoising, the motion heads reveal whether and in which direction the target will move. If it shows no coherent motion, denoising restarts from new noise (at most five probes, 1.46 generations on average).</li>
+              <li><b>3. Video generation with latent lock.</b> At each step, latents outside a free region around the target are overwritten with those of the starting image. The region grows along the probed direction, and the lock is released for the last 20% of the steps to remove boundary artefacts.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hero is-light is-small" id="flow-viewer-section">
+    <div class="hero-body">
+      <div class="container is-max-widescreen has-text-centered">
+        <h2 class="title is-3">Interactive 3D object flow</h2>
+        <p class="explorer-intro">
+          Drag the slider to move through time. Left: the generated video, with Steer2Flow's latent lock (dark = locked to the starting image).
+          Right: the SceneFun3D laser scan, where the target object moves along the 3D object flow extracted from that video; green trails (orange for the ground truth) trace its points once they move more than 3&nbsp;cm. Objects that should stay still but move in the video move here too.
+          Drag to orbit, scroll to zoom.
+        </p>
+        <div id="flow-viewer" class="flow-viewer">
+          <div class="tabs is-centered is-toggle is-small fv-scenes">
+            <ul>
+              <li data-scene="421254_71e753ae"><a>TV cabinet drawer</a></li>
+              <li data-scene="421647_3952740c"><a>Closet drawer</a></li>
+              <li data-scene="420693_73a9280f"><a>Cabinet drawer</a></li>
+              <li data-scene="467119_2f101813"><a>Counter door</a></li>
+            </ul>
+          </div>
+          <p class="fv-prompt-row"><code class="fv-prompt">&nbsp;</code></p>
+          <div class="buttons has-addons is-centered fv-modes">
+            <button class="button is-small is-selected" data-mode="steer2flow">Steer2Flow (ours)</button>
+            <button class="button is-small" data-mode="dream2flow">Dream2Flow</button>
+            <button class="button is-small" data-mode="gt">Ground truth</button>
+          </div>
+          <div class="fv-panels">
+            <div class="fv-panel">
+              <div class="fv-panel-label fv-video-label">Generated video</div>
+              <div class="fv-2d">
+                <div class="fv-frame"></div>
+                <div class="fv-mask"></div>
+                <div class="fv-gt-note" style="display:none">The ground truth has no generated video</div>
+              </div>
+              <div class="fv-opts">
+                <label class="fv-video-opt fv-mask-opt"><input type="checkbox" class="fv-opt-mask" checked> Latent lock</label>
+                <label class="fv-video-opt"><input type="checkbox" class="fv-opt-tracks"> Tracked points</label>
+              </div>
+            </div>
+            <div class="fv-panel">
+              <div class="fv-panel-label">3D object flow on the laser scan</div>
+              <div class="fv-3d">
+                <div class="fv-loading">Loading scene&hellip;</div>
+                <button class="button is-small fv-reset" title="Back to the input camera view"><span class="icon"><i class="fas fa-camera"></i></span></button>
+              </div>
+              <div class="fv-opts">
+                <label><input type="checkbox" class="fv-opt-trails" checked> Trajectories</label>
+              </div>
+            </div>
+          </div>
+          <div class="fv-timeline">
+            <button class="button is-small is-rounded fv-play" title="Play / pause"><span class="icon"><i class="fas fa-pause"></i></span></button>
+            <input type="range" class="fv-slider" min="0" max="20" value="0" step="1">
+            <span class="fv-time">frame 0 / 20</span>
+          </div>
+          <p class="fv-footnote">
+            The flow is computed on the generated video's 21 frames and carried onto the scan points of the target object.
+            The ground truth applies the annotated SceneFun3D motion, ramping to 30&nbsp;cm for drawers and 60&deg; for doors.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="explorer">
+    <div class="container is-max-widescreen has-text-centered">
+      <h2 class="title is-3">Results explorer</h2>
+      <p class="explorer-intro">
+        A few FunFlow samples: Steer2Flow and Dream2Flow (HunyuanVideo and Gemini Omni-Flash), with the input image, ground-truth mask, our predicted mask, probed motion and steering mask.
+        The full explorer has all 178 samples, filtering, sorting and a per-sample metrics table.
+      </p>
+      <div class="explorer-preview">
+        <iframe src="./dashboard_preview.html" title="FunFlow results explorer preview" loading="lazy"></iframe>
+      </div>
+      <a href="./dashboard.html" class="button is-dark is-rounded is-medium explorer-open">
+        <span class="icon"><i class="fas fa-th-large"></i></span><span>Open the full results explorer</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-full-width">
+          <h2 class="title is-3">FunFlow benchmark</h2>
+          <p class="ff-intro">
+            Built from <a href="https://scenefun3d.github.io/">SceneFun3D</a>: <b>178 spatially referenced interactions</b> in <b>63 real indoor scenes</b>,
+            each with a target part mask and a ground-truth 3D object flow.
+          </p>
+          <p class="ff-legend"><i class="ff-swatch"></i> Ground-truth target part on the first frame</p>
+          <div class="ff-examples">
+            <figure class="ff-example">
+              <img src="./static/images/funflow/466238_5514ade1.jpg" alt="First frame with the target part mask" loading="lazy">
+              <figcaption>
+                <code>Open the sixth-row, second drawer from the right of the cabinet near the piano and under the large painting</code>
+              </figcaption>
+            </figure>
+            <figure class="ff-example">
+              <img src="./static/images/funflow/437448_a336ff15.jpg" alt="First frame with the target part mask" loading="lazy">
+              <figcaption>
+                <code>Open the leftmost window above the radiator</code>
+              </figcaption>
+            </figure>
+            <figure class="ff-example">
+              <img src="./static/images/funflow/420693_2538adef.jpg" alt="First frame with the target part mask" loading="lazy">
+              <figcaption>
+                <code>Open the right counter door under the sink</code>
+              </figcaption>
+            </figure>
+            <figure class="ff-example">
+              <img src="./static/images/funflow/434689_48cf8879.jpg" alt="First frame with the target part mask" loading="lazy">
+              <figcaption>
+                <code>Open the right drawer in the third row of the wooden cabinet with the mirror</code>
+              </figcaption>
+            </figure>
+            <figure class="ff-example">
+              <img src="./static/images/funflow/467119_fa34069d.jpg" alt="First frame with the target part mask" loading="lazy">
+              <figcaption>
+                <code>Open the top counter drawer under the teapot</code>
+              </figcaption>
+            </figure>
+            <figure class="ff-example">
+              <img src="./static/images/funflow/437450_8013ffec.jpg" alt="First frame with the target part mask" loading="lazy">
+              <figcaption>
+                <code>Open the kitchen counter door located directly to the left of the oven</code>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="ff-charts" id="ff-charts"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-full-width">
+          <h2 class="title is-3">Results on FunFlow</h2>
+          <div class="content has-text-justified">
+            <p>
+              3D object flow F1, recall (R), precision (Pr) and Still Background Rate (SBR), in %, over the whole image, within our predicted mask, within the ground-truth mask, or within each method's own mask (whole pipeline).
+              Omni-Flash is proprietary and its API hides the internal features Steer2Flow needs. <b>Bold</b>: best among open VDMs.
+            </p>
+          </div>
+          <div class="table-container">
+            <table class="table is-narrow is-hoverable results-table">
+              <thead>
+                <tr>
+                  <th rowspan="2" class="has-text-left">Method</th>
+                  <th colspan="4" class="grp">Whole image</th>
+                  <th colspan="3" class="grp">Mask filter (our mask)</th>
+                  <th colspan="3" class="grp">Mask filter (GT mask)</th>
+                  <th colspan="4" class="grp">Whole pipeline</th>
+                </tr>
+                <tr>
+                  <th class="g0">F1</th><th>R</th><th>Pr</th><th>SBR</th>
+                  <th class="g0">F1</th><th>R</th><th>Pr</th>
+                  <th class="g0">F1</th><th>R</th><th>Pr</th>
+                  <th class="g0">F1</th><th>R</th><th>Pr</th><th>SBR</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="model-row"><td colspan="15"><i>Gemini Omni-Flash</i> <span class="has-text-grey">(API)</span></td></tr>
+                <tr class="proprietary">
+                  <td class="has-text-left">Dream2Flow</td>
+                  <td class="g0">21.7</td><td>40.1</td><td>18.6</td><td>32.9</td>
+                  <td class="g0">44.9</td><td>38.0</td><td>60.3</td>
+                  <td class="g0">48.1</td><td>40.1</td><td>65.7</td>
+                  <td class="g0">19.5</td><td>21.8</td><td>23.1</td><td>32.5</td>
+                </tr>
+                <tr class="model-row"><td colspan="15"><i>HunyuanVideo</i></td></tr>
+                <tr>
+                  <td class="has-text-left">Dream2Flow</td>
+                  <td class="g0">13.4</td><td>30.6</td><td>10.5</td><td>25.4</td>
+                  <td class="g0">34.2</td><td>28.8</td><td>49.2</td>
+                  <td class="g0">37.0</td><td>30.6</td><td>54.5</td>
+                  <td class="g0">13.2</td><td>17.7</td><td>15.8</td><td>29.5</td>
+                </tr>
+                <tr class="ours">
+                  <td class="has-text-left">Steer2Flow (ours)</td>
+                  <td class="g0"><b>27.3</b></td><td><b>35.9</b></td><td><b>27.0</b></td><td><b>52.2</b></td>
+                  <td class="g0"><b>42.3</b></td><td><b>35.1</b></td><td><b>60.5</b></td>
+                  <td class="g0"><b>44.8</b></td><td><b>36.9</b></td><td><b>64.6</b></td>
+                  <td class="g0"><b>42.3</b></td><td><b>35.1</b></td><td><b>60.5</b></td><td><b>88.1</b></td>
+                </tr>
+                <tr class="ours gain">
+                  <td class="has-text-left">Improvement</td>
+                  <td class="g0">+13.9</td><td>+5.3</td><td>+16.5</td><td>+26.8</td>
+                  <td class="g0">+8.1</td><td>+6.3</td><td>+11.3</td>
+                  <td class="g0">+7.8</td><td>+6.3</td><td>+10.1</td>
+                  <td class="g0">+29.1</td><td>+17.4</td><td>+44.7</td><td>+58.6</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hero is-light is-small" id="video">
+    <div class="hero-body">
+      <div class="container is-max-desktop has-text-centered">
+        <h2 class="title is-3">Video</h2>
+        <div class="publication-video">
+          <video controls preload="metadata" playsinline poster="./static/images/video_poster.jpg">
+            <source src="./static/videos/steer2flow_explainer.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container is-max-desktop">
+      <h2 class="title is-4">Related work</h2>
+      <div class="content has-text-justified references">
+        <p>[1] Dharmarajan, Karthik, et al. "Dream2Flow: Bridging video generation and open-world manipulation with 3D object flow." ICRA 2026.</p>
+        <p>[2] Delitzas, Alexandros, et al. "SceneFun3D: Fine-grained functionality and affordance understanding in 3D scenes." CVPR 2024.</p>
+        <p>[3] Wu, Bing, et al. "HunyuanVideo 1.5 technical report." arXiv:2511.18870, 2025.</p>
+        <p>[4] Nam, Jisu, et al. "Emergent temporal correspondences from video diffusion transformers." NeurIPS 2025.</p>
+        <p>[5] Google DeepMind. "Gemini Omni Flash: Model Card." 2026.</p>
+        <p>[6] Corsetti, Jaime, et al. "Functionality understanding and segmentation in 3D scenes." CVPR 2025.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <h2 class="title">Citation</h2>
+      If you find Steer2Flow useful for your work, please cite:
+<pre><code>@article{corsetti2026steer2flow,
+  title={Training-free steering of video diffusion models for functional object interaction},
+  author={Corsetti, Jaime and Giuliari, Francesco and Boscaini, Davide and Poiesi, Fabio},
+  journal={arXiv preprint arXiv:2611.41195},
+  year={2026}
+}</code></pre>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content has-text-centered">
+            <p>
+              This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
+              Commons Attribution-ShareAlike 4.0 International License</a>.
+              The webpage template is from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="./static/js/flow_viewer.js"></script>
+  <script src="./static/js/funflow_stats.js"></script>
+</body>
+</html>
