@@ -2,7 +2,7 @@
 
 Jaime Corsetti, Francesco Giuliari, Davide Boscaini, Fabio Poiesi
 
-**[Project website](https://tev-fbk.github.io/steer2flow/)** · **[Paper](https://arxiv.org/abs/2611.41195)** · **[Video](https://tev-fbk.github.io/Steer2Flow/#video)** · **[Results explorer](https://tev-fbk.github.io/Steer2Flow/dashboard.html)**
+**[Project website](https://tev-fbk.github.io/Steer2Flow/)** · **[Paper](https://arxiv.org/abs/2611.41195)** · **[Video](https://tev-fbk.github.io/Steer2Flow/#video)** · **[Results explorer](https://tev-fbk.github.io/Steer2Flow/dashboard.html)**
 
 Steer2Flow is a training-free method that makes a video diffusion model move the right object when a task description refers to it spatially among similar ones (e.g. "open the top left drawer of the dresser").
 It reads the target's motion from a few attention heads early in denoising to reject bad seeds, and locks the rest of the scene to the starting image so that only the target moves, giving reliable 3D object flow for robot manipulation.
